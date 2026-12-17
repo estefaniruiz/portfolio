@@ -13,9 +13,11 @@ const { data } = Astro.props as { data: any };
 const { hero, summary, challenge, users, role, solution, result, next, seo } = data;
 const hide = "this.style.visibility='hidden'";
 
-const kicker = hero.underline
-  ? inline(hero.kicker).replace(hero.underline, `<span class="pink-underline">${hero.underline}</span>`)
-  : inline(hero.kicker);
+// The pink underline goes on hero.underline, in the kicker or the title (first match wins)
+const mark = (s: string) => inline(s).replace(hero.underline!, `<span class="pink-underline">${hero.underline}</span>`);
+const inKicker = !!hero.underline && hero.kicker.includes(hero.underline);
+const kicker = inKicker ? mark(hero.kicker) : inline(hero.kicker);
+const title = !inKicker && hero.underline && hero.title.includes(hero.underline) ? mark(hero.title) : inline(hero.title);
 
 const summaryCards = [
   { icon: 'spiral', title: 'The problem', body: summary.problem },
@@ -30,7 +32,7 @@ const summaryCards = [
     <div class="cs-hero__card">
       <div class="cs-hero__content">
         <p class="heading-h2 cs-hero__kicker" set:html={kicker} />
-        <h1 class="cs-hero__title">{hero.title}</h1>
+        <h1 class="cs-hero__title" set:html={title} />
         {hero.tags.length > 0 && <ul class="cs-tags">{hero.tags.map((t: string) => <li>{t}</li>)}</ul>}
         <ul class="cs-facts">
           {hero.facts.map((f: any) => <li><span aria-hidden="true">{f.icon}</span> <strong>{f.label}</strong> {f.value}</li>)}
@@ -68,7 +70,8 @@ const summaryCards = [
     <CaseTitle id="challenge-title">the real challenge</CaseTitle>
     <div class="cs-grid-2 cs-challenge">
       {challenge.cards.map((c: any) => (
-        <article class="cs-card cs-card--tall">
+        <article class={`cs-card cs-card--tall${c.wide ? ' cs-card--wide' : ''}`}>
+          {c.lead && <p class="body-l">{c.lead}</p>}
           <h3 class="heading-h1">{c.title}</h3>
           <p class="body-l" set:html={inline(c.body)} />
         </article>
@@ -81,8 +84,9 @@ const summaryCards = [
   {users && (
     <section class="cs-section cs-section--xl cs-band page-section" aria-labelledby="users-title">
       <CaseTitle style="centered" id="users-title">meeting the users</CaseTitle>
-      <p class="body-l cs-center" set:html={inline(users.intro)} />
-      <div class="cs-users" style={`--user-cols:${Math.min(users.people.length, 3)}`}>
+      <div class="body-l cs-center cs-users__intro" set:html={paragraphs(users.intro)} />
+      {users.image && <img class="cs-users__image" src={users.image} alt={users.imageAlt || ''} loading="lazy" onerror={hide} />}
+      {users.people.length > 0 && <div class="cs-users" style={`--user-cols:${Math.min(users.people.length, 3)}`}>
         {users.people.map((u: any) => (
           <article class="cs-user">
             {u.image && (
@@ -97,7 +101,7 @@ const summaryCards = [
             </div>
           </article>
         ))}
-      </div>
+      </div>}
       {users.outro && <p class="body-l cs-center" set:html={inline(users.outro)} />}
     </section>
   )}
@@ -212,6 +216,9 @@ const summaryCards = [
     color: var(--text-neutral-base);
   }
   .cs-card--tall { min-height: 216px; padding-block: var(--spacing-60); }
+  .cs-card--wide { grid-column: 1 / -1; }
+  .cs-users__intro { display: flex; flex-direction: column; gap: 1em; }
+  .cs-users__image { width: 100%; height: auto; border-radius: var(--radius-16); }
 
   /* Dark bands (hero + summary) */
   .dark-band { position: relative; background: var(--bg-page); color: var(--text-neutral-base); }
@@ -229,8 +236,8 @@ const summaryCards = [
   }
   .cs-hero__content { display: flex; flex-direction: column; gap: var(--spacing-2xl); width: 438px; max-width: 100%; position: relative; z-index: 1; }
   .cs-hero__kicker { margin-bottom: -16px; }
-  .cs-hero__kicker :global(.pink-underline) { position: relative; white-space: nowrap; }
-  .cs-hero__kicker :global(.pink-underline)::after {
+  .cs-hero__kicker :global(.pink-underline), .cs-hero__title :global(.pink-underline) { position: relative; white-space: nowrap; }
+  .cs-hero__kicker :global(.pink-underline)::after, .cs-hero__title :global(.pink-underline)::after {
     content: ''; position: absolute; left: -30%; right: -4%; bottom: -0.05em; height: 0.5em;
     background: url('/assets/underline-pink.svg') center / 100% 100% no-repeat;
   }

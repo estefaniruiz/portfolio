@@ -1,0 +1,96 @@
+# Case study: Banco Azul App Redesign
+# Figma: "Case study v2 (Banco Azul)" (2531:3138)
+# Text supports **bold** and *italic*. A blank line starts a new paragraph.
+# Images live in /public/assets/projects/banco-azul/
+
+seo:
+  title: Banco Azul App Redesign — Estefani Ruiz
+  description: How I redesigned Banco Azul's banking app around how people actually bank day to day.
+
+hero:
+  kicker: "Banco Azul’s App Redesign:"
+  title: Making Banking Effortless
+  underline: Effortless
+  tags: [Fintech, iOS and Android Native App, Design Systems]
+  facts:
+    - { icon: "👤", label: "Client:", value: "Banco Azul de El Salvador" }
+    - { icon: "⚡", label: "Design Team:", value: "Estefani Ruiz, Lorena González, Valeria Godoy" }
+    - { icon: "⚒️", label: "Tools:", value: "Figma, Jira, Miro" }
+    - { icon: "⚒️", label: "Methodology:", value: "Design Thinking" }
+  image: /assets/projects/banco-azul/hero.webp
+  imageAlt: The redesigned Banco Azul app on two phones
+
+summary:
+  name: Banco Azul App Refresh
+  subtitle: Turning a frustrating, outdated banking app into one people actually enjoy using
+  image: /assets/projects/banco-azul/summary.webp
+  imageAlt: Screens from the Banco Azul app
+  problem: The existing app was functional but outdated — navigation took too many taps, and users struggled to complete basic tasks.
+  role: Lead UX/UI — running research, wireframes, prototyping, and testing end to end.
+  built: A cleaner, more intuitive banking app aligned with Banco Azul's brand, redesigned around how people actually bank day to day.
+  outcome: A simpler, more confident banking experience — validated through internal usability testing before launch.
+
+challenge:
+  cards:
+    - title: You open your banking app to do something simple...
+      body: Check a balance, pay a bill — and instead you're hunting through menus, unsure which tap gets you where.
+    - lead: That was Banco Azul's reality.
+      title: The app worked, technically
+      body: But "working" wasn't the same as easy, and users were feeling the gap between the two. Our job wasn't just a visual refresh.
+    - lead: It was about
+      title: rebuilding the navigation logic itself...
+      body: so the app finally felt as modern and trustworthy as the bank behind it.
+      wide: true
+
+users:
+  intro: |
+    Banco Azul's clientele was wide-ranging — different ages, different comfort levels with technology, different reasons for opening the app in the first place. We interviewed users directly to understand where the friction actually lived: which tasks people dreaded, which sections confused them, what they expected the app to just know how to do.
+
+    Alongside customers, we also talked to the people behind the scenes — bank employees and tech teams — since they'd ultimately be maintaining and building on whatever we designed.
+  image: /assets/projects/banco-azul/users.webp
+  imageAlt: Research with Banco Azul users
+
+role:
+  text: |
+    I led UX/UI on this end to end, starting with a brand analysis to understand Banco Azul's tone — modern, friendly, dependable — before touching a single screen. From there, I moved from low-fidelity wireframes into high-fidelity prototypes, iterating as client and stakeholder feedback came in.
+
+    Design Thinking gave us the framework, but the pace was fast and flexible — we adjusted as we learned, rather than sticking rigidly to a linear process.
+  skills:
+    - { icon: lupa, label: user research }
+    - { icon: goal, label: problem solving }
+    - { icon: dotted-square, label: wireframing }
+    - { icon: spiral-outline, label: prototyping }
+    - { icon: multiple-users, label: user testing }
+
+solution:
+  statement: A clean, intuitive banking app that cut down the taps between "I want to do something" and "it's done" — redesigned navigation, clearer visual hierarchy, and an interface that felt distinctly Banco Azul.
+  features:
+    - title: Spending analysis
+      body: to help customers actually understand their own finances per category.
+      image: /assets/projects/banco-azul/feature-spending.webp
+      imageAlt: Monthly spending by category
+    - title: Quick Actions
+      body: to optimise and make transactions and frequent tasks easier and quicker.
+      image: /assets/projects/banco-azul/feature-quick-actions.webp
+      imageAlt: Card screen with quick actions
+  learnings:
+    title: What we learned along the way...
+    intro: To make sure the redesign actually solved the problem (not just looked better), we ran internal usability tests — employees who'd never seen the designs were given real tasks, like transferring funds or paying a credit card bill, with no guidance.
+    items:
+      - label: Quick Action Menu Redesign
+        body: The quick menu originally had six options split across two slides. In testing, people kept missing that a second slide even existed — the slider indicator was too subtle to notice. A small fix, adding clearer directional arrows, immediately made the second set of options discoverable and got people through their tasks faster.
+
+result:
+  title: A Clean, Intuitive Banking Experience
+  body: This project reshaped how Banco Azul's app felt to use — from something merely functional to something people could navigate with confidence. The client and internal team were both genuinely proud of where it landed, and it remains one of my favorite projects to point to when people ask what "simplifying complexity" actually looks like in practice.
+  image: /assets/projects/banco-azul/result.webp
+  imageAlt: Four screens from the redesigned app
+  note: (As with most agency work, we didn't have a formal post-launch measurement window — but internal usability testing consistently showed people completing core tasks faster and with far less hesitation than on the original app.)
+  takeaway:
+    text: >-
+      This project taught me that a redesign isn't really about how something looks — it's about closing the gap between what someone expects an app to do and what it actually lets them do. The smallest details, like a barely-visible slider arrow, can be the entire reason someone gets stuck or gets it right.
+    image: /assets/projects/banco-azul/takeaway.webp
+
+next:
+  label: "Next project: Integrated Migration System"
+  href: /work/migration-system

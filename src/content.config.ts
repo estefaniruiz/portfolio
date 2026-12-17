@@ -3,7 +3,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const card = z.object({ title: z.string(), body: z.string() });
+// lead = small line above the title; wide = card spans the full row
+const card = z.object({ lead: z.string().optional(), title: z.string(), body: z.string(), wide: z.boolean().default(false) });
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/projects' }),
@@ -11,7 +12,7 @@ const projects = defineCollection({
     seo: z.object({ title: z.string(), description: z.string() }),
     hero: z.object({
       kicker: z.string(),
-      underline: z.string().optional(), // word in the kicker that gets the pink underline
+      underline: z.string().optional(), // word in the kicker or title that gets the pink underline
       title: z.string(),
       tags: z.array(z.string()).default([]),
       facts: z.array(z.object({ icon: z.string(), label: z.string(), value: z.string() })),
@@ -35,8 +36,10 @@ const projects = defineCollection({
     }),
     users: z
       .object({
-        intro: z.string(),
-        people: z.array(z.object({ name: z.string(), body: z.string(), image: z.string().optional(), imageAlt: z.string().optional(), credit: z.string().optional() })),
+        intro: z.string(), // blank line = new paragraph
+        image: z.string().optional(), // one wide image under the intro
+        imageAlt: z.string().optional(),
+        people: z.array(z.object({ name: z.string(), body: z.string(), image: z.string().optional(), imageAlt: z.string().optional(), credit: z.string().optional() })).default([]),
         outro: z.string().optional(),
       })
       .optional(),

@@ -1,0 +1,89 @@
+# Case study: Protege Seguros
+# Figma: "Case study v2 (Protege Seguros)" (2531:2502)
+# Text supports **bold** and *italic*. A blank line starts a new paragraph.
+# Images live in /public/assets/projects/protege-seguros/
+
+seo:
+  title: Protege Seguros — Estefani Ruiz
+  description: How I designed a full digital ecosystem for an insurer moving from broker-only sales to digital-first.
+
+hero:
+  kicker: Protege Seguros
+  title: Building an Insurance Ecosystem from Scratch
+  underline: Ecosystem
+  tags: []
+  facts:
+    - { icon: "👤", label: "Client:", value: "Protege Seguros" }
+    - { icon: "⚡", label: "Design Team:", value: "Estefani Ruiz (Lead UX/UI), Melissa Delgado" }
+    - { icon: "⚒️", label: "Tools:", value: "Figma, Miro" }
+    - { icon: "⚒️", label: "Methodology:", value: "SCRUM, Agile Design" }
+  image: /assets/projects/protege-seguros/hero.webp
+  imageAlt: The Protege Seguros platform on screen
+
+summary:
+  name: Protege Seguros
+  subtitle: Bringing a historically offline insurance business fully into digital
+  image: /assets/projects/protege-seguros/summary.webp
+  imageAlt: Screens from the Protege Seguros platform
+  problem: A well-established insurer was shifting from purely broker-driven sales to a digital-first strategy — with no existing digital ecosystem to support it.
+  role: Lead UX/UI — designing everything from the public-facing quote site to the internal platform agents use to manage policies.
+  built: "A full digital ecosystem: a client-facing site for requesting quotes, plus an internal system for reviewing applications, closing deals, and managing active policies."
+  outcome: A comprehensive system now used across every role at Protege Seguros, from first quote to policy management.
+
+challenge:
+  cards:
+    - lead: Protege Seguros had built real trust the traditional way — brokers, relationships, in-person deals.
+      title: Going digital wasn't just a redesign, it was a strategic shift...
+      body: and the industry around them was still catching up to digital in general.
+    - title: The company wanted to move fast.
+      body: "But moving fast without validating decisions along the way is its own risk — and collaboration was genuinely hard: the inputs I needed often came in late, which meant pushing the project forward while still fighting for a design grounded in real users, not assumptions."
+
+users:
+  intro: |
+    There wasn't a lot of existing research to build from, so I got resourceful.
+
+    👉 I drew on personal experience and conversations with people I knew who'd navigated insurance before, and supplemented that with my own desk research into how other insurers structured their digital ecosystems. It wasn't the ideal path to user understanding — but it was enough to move forward responsibly in a fast-paced environment.
+
+role:
+  text: |
+    I led UX/UI design across the entire ecosystem — working closely with the Protege team to map out user flows for every product we were building, including the Quote Calculator (covering car, home, and small-business health insurance) and two full portals: one for clients to manage their policies and submit claims, and one for internal teams to process requests and oversee the whole workflow.
+
+    Client clarity on their own internal processes wasn't always there from the start, which meant several rounds of revisions to the flows. Not every idea I proposed made it in — but the adjustments we landed on made the experience smoother for both users and the Protege team.
+  skills:
+    - { icon: lupa, label: user research }
+    - { icon: goal, label: problem solving }
+    - { icon: dotted-square, label: wireframing }
+    - { icon: spiral-outline, label: prototyping }
+    - { icon: multiple-users, label: user testing }
+  galleryColumns: 2
+  gallery:
+    - { image: /assets/projects/protege-seguros/user-flows.webp, alt: User flows for the quote calculator and portals, wide: true }
+    - { image: /assets/projects/protege-seguros/wireframes-1.webp, alt: Hand-drawn wireframes }
+    - { image: /assets/projects/protege-seguros/wireframes-2.webp, alt: Hand-drawn wireframes }
+
+solution:
+  statement: A comprehensive system for every role at Protege Seguros.
+  features:
+    - title: An admin dashboard.
+      body: For managing policies and claims — all connected end to end.
+      image: /assets/projects/protege-seguros/feature-dashboard.webp
+      imageAlt: The admin dashboard for policies and claims
+    - title: A public-facing quote calculator & user portal.
+      body: That made getting a real price instant, with an advanced editing feature that let agents fine-tune quotes and help clients find the best deal.
+      image: /assets/projects/protege-seguros/feature-quote.webp
+      imageAlt: The quote calculator and user portal
+
+result:
+  title: A Complete Digital Ecosystem
+  body: Protege Seguros now has a comprehensive internal system supporting every role — from the client requesting a quote to the agent closing the deal to the team managing the policy long after. It turned a traditionally offline business into one with a real digital front door.
+  image: /assets/projects/protege-seguros/result.webp
+  imageAlt: The Protege Seguros platform
+  note: (As with most agency work, we didn't have a formal post-launch measurement window — but the shift from no digital ecosystem to a fully connected one speaks for itself.)
+  takeaway:
+    text: >-
+      This project taught me how to design with incomplete information without losing rigor — pulling in my own research when the client's internal clarity wasn't there yet, and staying honest about what needed more validation versus what could move forward. Not every idea survives client review, and that's fine — the goal was always the strongest shared outcome, not being right.
+    image: /assets/projects/protege-seguros/takeaway.webp
+
+next:
+  label: "Next project: Banco Azul App"
+  href: /work/banco-azul
