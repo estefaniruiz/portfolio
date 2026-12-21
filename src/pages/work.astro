@@ -5,10 +5,12 @@ import Ticker from '../components/Ticker.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ClosingBlock from '../components/ClosingBlock.astro';
-import { projects } from '../data/site';
+import { projects, live } from '../data/site';
 
 const [migration, viajeros, protege, credicomer, bancoAzul] = projects;
-const big = [migration, viajeros];
+// Live case studies; 3 projects use the three-across row, 2 or 4 use the two-across row
+const big = live;
+const rowClass = live.length === 3 ? 'featured__row--three' : 'featured__row--two';
 const small = [protege, credicomer, bancoAzul];
 
 const steps = [
@@ -26,7 +28,7 @@ const hide = "this.style.display='none'";
   <!-- Featured projects -->
   <section class="featured page-section" aria-labelledby="featured-title">
     <SectionTitle id="featured-title">featured projects</SectionTitle>
-    <div class="featured__row featured__row--two">
+    <div class={`featured__row ${rowClass}`}>
       {big.map((p) => <ProjectCard {...p} />)}
     </div>
     {/* Hidden for the MVP: show the three-card row again once those case studies are live

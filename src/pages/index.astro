@@ -70,7 +70,7 @@ const approach = [
   <!-- Explore my work -->
   <section class="work page-section" aria-labelledby="work-title">
     <SectionTitle sparkles={false} tone="primary" id="work-title">explore my work</SectionTitle>
-    <div class="work__row">
+    <div class="work__row" style={`--cols:${projects.length === 3 ? 3 : 2}`}>
       {projects.map((p) => <ProjectCard {...p} />)}
     </div>
     <Button href="/work" iconRight="fa-solid fa-arrow-right">dive deeper</Button>
@@ -177,7 +177,7 @@ const approach = [
 
   /* Work */
   .work { align-items: center; }
-  .work__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-xl); width: 100%; }
+  .work__row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--spacing-xl); width: 100%; }
 
   /* About */
   .about {

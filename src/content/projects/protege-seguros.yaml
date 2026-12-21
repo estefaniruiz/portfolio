@@ -76,7 +76,7 @@ solution:
 result:
   title: A Complete Digital Ecosystem
   body: Protege Seguros now has a comprehensive internal system supporting every role — from the client requesting a quote to the agent closing the deal to the team managing the policy long after. It turned a traditionally offline business into one with a real digital front door.
-  image: /assets/projects/protege-seguros/result.webp
+  image: /assets/projects/protege-seguros/summary.webp
   imageAlt: The Protege Seguros platform
   note: (As with most agency work, we didn't have a formal post-launch measurement window — but the shift from no digital ecosystem to a fully connected one speaks for itself.)
   takeaway:
@@ -85,5 +85,5 @@ result:
     image: /assets/projects/protege-seguros/takeaway.webp
 
 next:
-  label: "Next project: Banco Azul App"
-  href: /work/banco-azul
+  label: "Next project: Transforming Migration Systems"
+  href: /work/migration-system
