@@ -1,0 +1,46 @@
+---
+// "Stickers on scroll": cards and images start slightly tilted and lower, then stick straight
+// as they scroll into view. Uses the individual translate/rotate/scale properties so it never
+// fights an element's own transform (tilted inspiration cards, hover effects).
+// Hero areas, decorative images and anything inside an animated card are left alone.
+---
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const isCard = (el: Element) => [...el.classList].some((c) => /^[a-z-]*(card)$/.test(c) || /__card$/.test(c));
+    const skipZone = '.hero, .s-hero, .cs-hero, .about-hero, [aria-hidden="true"], .ticker, nav, .contact__menu';
+    const cards = [...document.querySelectorAll('main *')].filter((el) => isCard(el) && !el.closest(skipZone) && !el.className.toString().includes('hero'));
+    const imgs = [...document.querySelectorAll('main img')].filter((el) => !el.closest(skipZone) && el.getAttribute('aria-hidden') !== 'true');
+    let items = [...cards, ...imgs] as HTMLElement[];
+    items = items.filter((el) => !items.some((o) => o !== el && o.contains(el))); // animate the outer one only
+    const vh = innerHeight;
+    let i = 0;
+    items.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.9) return; // already on screen: leave it
+      const w = el.offsetWidth;
+      const deg = (w > 600 ? 1 : 2 + (i % 3)) * (i % 2 ? 1 : -1);
+      el.style.setProperty('--stick-r', `${deg}deg`);
+      el.classList.add('stick');
+      i++;
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        el.classList.add('stick--in');
+        io.unobserve(el);
+        // once it has landed, hand the element back to its own styles (hover effects etc.)
+        setTimeout(() => { el.classList.remove('stick', 'stick--in'); el.style.removeProperty('--stick-r'); }, 900);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.stick').forEach((el) => io.observe(el));
+  }
+</script>
+
+<style is:global>
+  html .stick.stick {
+    opacity: 0; translate: 0 48px; rotate: var(--stick-r, -3deg); scale: 0.94;
+    transition: opacity 0.45s ease, translate 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  html .stick.stick.stick--in { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+</style>

@@ -1,0 +1,104 @@
+---
+// Physics footer: word stickers drop in when the footer scrolls into view; on desktop you can
+// grab and toss them. Phones: they fall and settle (no dragging, so scrolling still works).
+// Reduced motion: they simply sit in a pile. Edit the stickers below.
+const stickers = [
+  { text: 'Designed by Estefi, brought to life with Claude ✦', tone: 'cream', big: true },
+  { text: 'UX/UI', tone: 'butter' },
+  { text: 'Design systems', tone: 'blush' },
+  { text: 'made with care', tone: 'mint' },
+  { text: 'Research', tone: 'cream' },
+  { text: 'Prototyping', tone: 'butter' },
+  { text: 'Fintech', tone: 'mint' },
+  { text: 'GovTech', tone: 'blush' },
+  { text: 'Insurtech', tone: 'cream' },
+  { text: 'Figma', tone: 'butter' },
+  { text: '✳', tone: 'blush' },
+  { text: '✦', tone: 'butter' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="sf" aria-label="Footer">
+  <p class="sr-only">Designed by Estefi, brought to life with Claude.</p>
+  <div class="sf__pile" aria-hidden="true">
+    {stickers.map((s) => <span class={`sf__s sf__s--${s.tone}${s.big ? ' sf__s--big' : ''}`}>{s.text}</span>)}
+  </div>
+  <p class="body-s sf__copy">© {year} Estefani Ruiz</p>
+</footer>
+
+<script>
+  const foot = document.querySelector<HTMLElement>('.sf');
+  const pile = foot?.querySelector<HTMLElement>('.sf__pile');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (foot && pile && !reduce) {
+    const start = async () => {
+      const { Engine, Bodies, Composite, Mouse, MouseConstraint, Runner, Body } = (await import('matter-js')).default;
+      pile.classList.add('is-physics');
+      const els = [...pile.querySelectorAll<HTMLElement>('.sf__s')];
+      let W = pile.clientWidth, H = pile.clientHeight;
+      const eng = Engine.create();
+      const wall = (x: number, y: number, w: number, h: number) => Bodies.rectangle(x, y, w, h, { isStatic: true });
+      const floor = wall(W / 2, H + 50, W * 3, 100), left = wall(-50, H / 2, 100, H * 4), right = wall(W + 50, H / 2, 100, H * 4);
+      Composite.add(eng.world, [floor, left, right]);
+      const bodies = els.map((el, i) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const b = Bodies.rectangle(w / 2 + Math.random() * Math.max(W - w, 1), -80 - i * 90, w, h, {
+          chamfer: { radius: Math.min(h / 2, 30) }, restitution: 0.35, friction: 0.4, angle: (Math.random() - 0.5) * 0.7,
+        });
+        Composite.add(eng.world, b);
+        return { el, b, w, h };
+      });
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const mouse = Mouse.create(pile);
+        // let the page scroll normally over the footer
+        mouse.element.removeEventListener('wheel', (mouse as any).mousewheel);
+        mouse.element.removeEventListener('mousewheel', (mouse as any).mousewheel);
+        mouse.element.removeEventListener('DOMMouseScroll', (mouse as any).mousewheel);
+        Composite.add(eng.world, MouseConstraint.create(eng, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } as any }));
+        pile.classList.add('is-grabbable');
+      }
+      Runner.run(Runner.create(), eng);
+      const draw = () => {
+        bodies.forEach(({ el, b, w, h }) => { el.style.transform = `translate(${b.position.x - w / 2}px, ${b.position.y - h / 2}px) rotate(${b.angle}rad)`; });
+        requestAnimationFrame(draw);
+      };
+      draw();
+      addEventListener('resize', () => {
+        W = pile.clientWidth; H = pile.clientHeight;
+        Body.setPosition(floor, { x: W / 2, y: H + 50 }); Body.setPosition(right, { x: W + 50, y: H / 2 });
+        bodies.forEach(({ b, w }) => { if (b.position.x > W - w / 2) Body.setPosition(b, { x: W - w / 2, y: b.position.y - 40 }); });
+      });
+    };
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.2 });
+    io.observe(foot);
+  }
+</script>
+
+<style>
+  .sf { position: relative; background: var(--surface-primary-base); color: var(--text-on-primary); padding: var(--spacing-24) var(--page-padding-l) var(--spacing-20); }
+  .sf__pile {
+    position: relative; height: 300px; overflow: hidden;
+    display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: var(--spacing-8);
+  }
+  .sf__pile.is-physics { display: block; touch-action: pan-y; }
+  .sf__pile.is-grabbable .sf__s { cursor: grab; }
+  .sf__pile.is-grabbable:active .sf__s { cursor: grabbing; }
+  .sf__s {
+    padding: var(--spacing-12) var(--spacing-20); border-radius: var(--radius-full);
+    font-size: var(--text-size-body-l); white-space: nowrap; user-select: none;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  }
+  .is-physics .sf__s { position: absolute; left: 0; top: 0; will-change: transform; }
+  .sf__s--big { font-family: var(--font-secondary); font-style: italic; font-size: var(--text-size-body-xl); padding: var(--spacing-14) var(--spacing-24); }
+  .sf__s--cream { background: var(--surface-neutral-raised); color: var(--text-neutral-loud); }
+  .sf__s--butter { background: var(--surface-tertiary-base); color: var(--text-neutral-loud); }
+  .sf__s--blush { background: var(--surface-secondary-base); color: var(--text-secondary-base); }
+  .sf__s--mint { background: var(--surface-primary-quiet); color: var(--text-neutral-loud); }
+  .sf__copy { margin: var(--spacing-16) 0 0; opacity: 0.6; text-align: center; }
+  @media (max-width: 767px) {
+    .sf { padding-inline: var(--spacing-16); }
+    .sf__pile { height: 360px; }
+    .sf__s { font-size: var(--text-size-body-m); padding: var(--spacing-10) var(--spacing-16); }
+    .sf__s--big { font-size: var(--text-size-body-m); white-space: normal; max-width: 260px; text-align: center; }
+  }
+</style>
