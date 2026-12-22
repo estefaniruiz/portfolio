@@ -80,7 +80,7 @@ const hide = "this.style.visibility='hidden'";
   <!-- Projects -->
   <section class="projects page-section" aria-labelledby="projects-title">
     <SectionTitle sparkles={false} tone="primary" id="projects-title">projects</SectionTitle>
-    <div class="projects__row" style={`--cols:${projects.length === 3 ? 3 : 2}`}>
+    <div class={`projects__row${projects.length === 5 ? ' projects__row--five' : ''}`} style={`--cols:${projects.length === 3 ? 3 : 2}`}>
       {projects.map((p) => <ProjectCard {...p} />)}
     </div>
     <Button href="/work" iconRight="fa-solid fa-arrow-right">dive deeper</Button>
@@ -170,5 +170,11 @@ const hide = "this.style.visibility='hidden'";
     .inspo__card { width: 200px; }
     .inspo__picture { height: 160px; }
     .projects__row { grid-template-columns: 1fr; }
+  }
+  /* 5 projects: 2 wide cards on top, 3 below (desktop only) */
+  @media (min-width: 1024px) {
+    .projects__row--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .projects__row--five > :global(*) { grid-column: span 2; }
+    .projects__row--five > :global(*:nth-child(-n + 2)) { grid-column: span 3; }
   }
 </style>

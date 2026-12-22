@@ -70,7 +70,7 @@ const approach = [
   <!-- Explore my work -->
   <section class="work page-section" aria-labelledby="work-title">
     <SectionTitle sparkles={false} tone="primary" id="work-title">explore my work</SectionTitle>
-    <div class="work__row" style={`--cols:${projects.length === 3 ? 3 : 2}`}>
+    <div class={`work__row${projects.length === 5 ? ' work__row--five' : ''}`} style={`--cols:${projects.length === 3 ? 3 : 2}`}>
       {projects.map((p) => <ProjectCard {...p} />)}
     </div>
     <Button href="/work" iconRight="fa-solid fa-arrow-right">dive deeper</Button>
@@ -231,5 +231,11 @@ const approach = [
     .about { grid-template-columns: 1fr; justify-items: center; padding-top: var(--spacing-32); }
     .about__polaroid { width: min(300px, 85%); }
     .about__top { flex-wrap: wrap; }
+  }
+  /* 5 projects: 2 wide cards on top, 3 below (desktop only) */
+  @media (min-width: 1024px) {
+    .work__row--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .work__row--five > :global(*) { grid-column: span 2; }
+    .work__row--five > :global(*:nth-child(-n + 2)) { grid-column: span 3; }
   }
 </style>

@@ -5,13 +5,12 @@ import Ticker from '../components/Ticker.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ClosingBlock from '../components/ClosingBlock.astro';
-import { projects, live } from '../data/site';
+import { live } from '../data/site';
 
-const [migration, viajeros, protege, credicomer, bancoAzul] = projects;
 // Live case studies; 3 projects use the three-across row, 2 or 4 use the two-across row
-const big = live;
-const rowClass = live.length === 3 ? 'featured__row--three' : 'featured__row--two';
-const small = [protege, credicomer, bancoAzul];
+const big = live.length === 5 ? live.slice(0, 2) : live;
+const small = live.length === 5 ? live.slice(2) : [];
+const rowClass = big.length === 3 ? 'featured__row--three' : 'featured__row--two';
 
 const steps = [
   { n: '01', name: 'who are we designing for?', body: 'Get myself into the field where the action happens, even experience it myself if possible to understand the root problems.' },
@@ -31,10 +30,11 @@ const hide = "this.style.display='none'";
     <div class={`featured__row ${rowClass}`}>
       {big.map((p) => <ProjectCard {...p} />)}
     </div>
-    {/* Hidden for the MVP: show the three-card row again once those case studies are live
-    <div class="featured__row featured__row--three">
-      {small.map((p) => <ProjectCard {...p} />)}
-    </div> */}
+    {small.length > 0 && (
+      <div class="featured__row featured__row--three">
+        {small.map((p) => <ProjectCard {...p} />)}
+      </div>
+    )}
     <p class="body-m featured__soon">✨ More projects coming soon</p>
   </section>
 
