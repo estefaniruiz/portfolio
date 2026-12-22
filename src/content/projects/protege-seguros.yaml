@@ -82,7 +82,6 @@ result:
   takeaway:
     text: >-
       This project taught me how to design with incomplete information without losing rigor — pulling in my own research when the client's internal clarity wasn't there yet, and staying honest about what needed more validation versus what could move forward. Not every idea survives client review, and that's fine — the goal was always the strongest shared outcome, not being right.
-    image: /assets/projects/protege-seguros/takeaway.webp
 
 next:
   label: "Next project: Banco Azul App"

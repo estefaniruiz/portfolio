@@ -92,7 +92,6 @@ result:
   takeaway:
     text: >-
       This project taught me that a redesign isn't really about how something looks — it's about closing the gap between what someone expects an app to do and what it actually lets them do. The smallest details, like a barely-visible slider arrow, can be the entire reason someone gets stuck or gets it right.
-    image: /assets/projects/banco-azul/takeaway.webp
 
 next:
   label: "Next project: Transforming Migration Systems"

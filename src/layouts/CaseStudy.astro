@@ -183,7 +183,7 @@ const summaryCards = [
       )}
       {result.note && <p class="body-xs cs-note">{result.note}</p>}
     </article>
-    <article class="cs-takeaway" style={result.takeaway.image ? `--takeaway-bg:url('${result.takeaway.image}')` : ''}>
+    <article class="cs-takeaway">
       <p class="body-l bold">🎨 My takeaway</p>
       <hr />
       <p class="body-l bold">{result.takeaway.text}</p>
@@ -335,11 +335,10 @@ const summaryCards = [
     display: flex; flex-direction: column; align-items: center; gap: var(--spacing-l); text-align: center;
     padding: var(--spacing-72) var(--content-inset);
     border: 1px solid var(--border-neutral-silent); border-radius: var(--radius-24);
-    background: var(--surface-primary-base) var(--takeaway-bg, none) center / cover no-repeat;
+    background: var(--surface-primary-base); /* one solid fill for every case study */
     color: var(--text-on-primary);
     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
   }
-  .cs-takeaway::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: -1; }
   .cs-takeaway hr { width: 90px; border: 0; border-top: 1px solid currentColor; margin: 0; }
 
   /* ---------- Responsive ---------- */

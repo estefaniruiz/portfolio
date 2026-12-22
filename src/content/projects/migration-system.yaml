@@ -122,7 +122,6 @@ result:
   takeaway:
     text: >-
       This was one of the most demanding projects I've worked on — not because of the screens, but because of everything underneath them: understanding how a border actually functions, what officers deal with hour to hour, and what it means to design for millions of people who'll never know your name but will feel the difference every time they cross.
-    image: /assets/projects/migration-system/takeaway.webp
 
 next:
   label: "Next project: WebApp Viajeros"
