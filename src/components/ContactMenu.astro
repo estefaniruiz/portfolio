@@ -8,11 +8,16 @@ interface Props {
   icon?: string;
   align?: 'left' | 'center' | 'right'; // which side of the button the menu lines up with
   up?: boolean; // open above the button (for sections that clip overflow)
+  pill?: boolean; // show as the outline status pill with a green pulsing dot (Services page)
 }
-const { type = 'primary', icon = 'fa-solid fa-envelope', align = 'left', up = false } = Astro.props;
+const { type = 'primary', icon = 'fa-solid fa-envelope', align = 'left', up = false, pill = false } = Astro.props;
 ---
 <div class={`contact contact--${align}${up ? ' contact--up' : ''}`}>
-  <Button href={mailto} type={type} iconRight={icon}><slot>Let's talk</slot></Button>
+  {pill ? (
+    <a class="btn status-pill" href={mailto}><span class="status-pill__dot" aria-hidden="true"></span><slot>Let's talk</slot><i class="fa-solid fa-arrow-right status-pill__arrow" aria-hidden="true"></i></a>
+  ) : (
+    <Button href={mailto} type={type} iconRight={icon}><slot>Let's talk</slot></Button>
+  )}
   <div class="contact__menu" role="menu" hidden>
     <a role="menuitem" class="contact__item" href={contactLinks.gmail} target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-google" aria-hidden="true"></i> Open in Gmail
@@ -68,6 +73,20 @@ const { type = 'primary', icon = 'fa-solid fa-envelope', align = 'left', up = fa
 
 <style>
   .contact { position: relative; display: inline-flex; }
+  /* Status pill (outline + green pulse) */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: var(--spacing-8); text-decoration: none;
+    padding: var(--spacing-8) var(--spacing-16);
+    background: var(--surface-neutral-raised); border: 1px solid var(--border-neutral-quiet); border-radius: var(--radius-full);
+    font-size: var(--text-size-body-s); color: var(--text-neutral-base);
+    transition: border-color .2s, background .2s;
+  }
+  .status-pill:hover { border-color: var(--border-neutral-base); background: var(--bg-page); }
+  .status-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5f; flex: none; animation: status-pulse 2s ease-out infinite; }
+  .status-pill__arrow { font-size: 12px; transition: transform .2s; }
+  .status-pill:hover .status-pill__arrow { transform: translateX(3px); }
+  @keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgba(47, 158, 95, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(47, 158, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 158, 95, 0); } }
+  @media (prefers-reduced-motion: reduce) { .status-pill__dot { animation: none; } }
   .contact__menu {
     position: absolute; top: calc(100% + var(--spacing-8)); z-index: 50;
     display: flex; flex-direction: column; min-width: 220px;
