@@ -10,6 +10,7 @@ import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@fortawesome/fontawesome-free/css/regular.min.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import Cursor from '../components/Cursor.astro';
 import { site } from '../data/site';
 interface Props { title?: string; description?: string; active?: 'Work' | 'Services' | 'About'; tone?: 'raised' | 'page' }
 const { title = site.title, description = site.description, active, tone = 'raised' } = Astro.props;
@@ -29,5 +30,6 @@ const { title = site.title, description = site.description, active, tone = 'rais
     <a class="sr-only" href="#main">Skip to content</a>
     <Nav active={active} />
     <main id="main"><slot /></main>
+    <Cursor />
   </body>
 </html>

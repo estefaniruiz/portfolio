@@ -3,7 +3,7 @@
 interface Props { title: string; meta: string; href: string; image?: string }
 const { title, meta, href, image } = Astro.props;
 ---
-<a class="project-card" href={href}>
+<a class="project-card" href={href} data-cursor="View case study →">
   <div class="project-card__picture">
     {image && <img src={image} alt="" loading="lazy" onerror="this.style.visibility='hidden'" />}
   </div>

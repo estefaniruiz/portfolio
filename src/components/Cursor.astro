@@ -1,0 +1,61 @@
+---
+// Interactive cursor (desktop only): a butter blob trails the cursor and grows over links;
+// over anything with data-cursor="…" it turns into a dark pill with that text (project cards).
+// Off on touch screens and for people who ask their system for reduced motion.
+---
+<div class="cursor-blob" aria-hidden="true"></div>
+<div class="cursor-label" aria-hidden="true"></div>
+
+<script>
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !reduce) {
+    const blob = document.querySelector<HTMLElement>('.cursor-blob')!;
+    const label = document.querySelector<HTMLElement>('.cursor-label')!;
+    document.documentElement.classList.add('has-cursor');
+    let mx = -100, my = -100, bx = -100, by = -100, shown = false;
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      label.style.translate = `${mx}px ${my}px`;
+      if (!shown) { shown = true; bx = mx; by = my; blob.classList.add('is-visible'); }
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { shown = false; blob.classList.remove('is-visible'); });
+    document.addEventListener('mouseover', (e) => {
+      const t = e.target as Element;
+      const tagged = t.closest<HTMLElement>('[data-cursor]');
+      const link = t.closest('a, button, [role="button"], summary, label');
+      if (tagged) { label.textContent = tagged.dataset.cursor!; label.classList.add('is-on'); blob.classList.add('is-hidden'); }
+      else { label.classList.remove('is-on'); blob.classList.remove('is-hidden'); }
+      blob.classList.toggle('is-big', !!link && !tagged);
+    });
+    const loop = () => {
+      bx += (mx - bx) * 0.18; by += (my - by) * 0.18;
+      blob.style.translate = `${bx}px ${by}px`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+</script>
+
+<style>
+  .cursor-blob, .cursor-label { display: none; }
+  :global(html.has-cursor) .cursor-blob, :global(html.has-cursor) .cursor-label { display: block; }
+  .cursor-blob {
+    position: fixed; left: 0; top: 0; z-index: 9998; pointer-events: none;
+    width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+    background: var(--surface-tertiary-base); mix-blend-mode: multiply;
+    opacity: 0; transform: scale(1); transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .cursor-blob.is-visible { opacity: 0.9; }
+  .cursor-blob.is-big { transform: scale(1.8); }
+  .cursor-blob.is-hidden { opacity: 0; transform: scale(0.4); }
+  .cursor-label {
+    position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+    padding: var(--spacing-10) var(--spacing-16); border-radius: var(--radius-full);
+    background: var(--surface-primary-base); color: var(--text-on-primary);
+    font-size: var(--text-size-body-s); font-weight: 500; white-space: nowrap;
+    translate: -200px -200px; transform: translate(-50%, -50%) scale(0); transition: transform 0.2s ease;
+  }
+  .cursor-label.is-on { transform: translate(-50%, -50%) scale(1); }
+  :global(html.has-cursor [data-cursor]), :global(html.has-cursor [data-cursor] *) { cursor: none; }
+</style>
