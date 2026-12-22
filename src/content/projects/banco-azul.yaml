@@ -61,6 +61,9 @@ role:
     - { icon: dotted-square, label: wireframing }
     - { icon: spiral-outline, label: prototyping }
     - { icon: multiple-users, label: user testing }
+  galleryColumns: 1
+  gallery:
+    - { image: /assets/projects/banco-azul/wireframes.webp, alt: Hand-drawn wireframes of the home, accounts and product screens }
 
 solution:
   statement: A clean, intuitive banking app that cut down the taps between "I want to do something" and "it's done" — redesigned navigation, clearer visual hierarchy, and an interface that felt distinctly Banco Azul.
@@ -92,5 +95,5 @@ result:
     image: /assets/projects/banco-azul/takeaway.webp
 
 next:
-  label: "Next project: Integrated Migration System"
+  label: "Next project: Transforming Migration Systems"
   href: /work/migration-system

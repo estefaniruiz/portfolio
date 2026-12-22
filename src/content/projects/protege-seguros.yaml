@@ -85,5 +85,5 @@ result:
     image: /assets/projects/protege-seguros/takeaway.webp
 
 next:
-  label: "Next project: Transforming Migration Systems"
-  href: /work/migration-system
+  label: "Next project: Banco Azul App"
+  href: /work/banco-azul
