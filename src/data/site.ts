@@ -31,7 +31,7 @@ export const projects = [
   { title: 'Transforming Migration Systems', meta: 'Government · Web app', href: '/work/migration-system', image: '/assets/project-migration.webp', featured: true, live: true },
   { title: "Traveler's Pre-Check WebApp", meta: 'Government · Web app', href: '/work/webapp-viajeros', image: '/assets/project-viajeros.webp', featured: true, live: true },
   { title: 'Building an Insurance Ecosystem from Scratch', meta: 'Insurance · Web platform', href: '/work/protege-seguros', image: '/assets/project-protege.webp', featured: true, live: true },
-  { title: 'Modernizing Digital Banking', meta: 'Fintech · Mobile app', href: '/work/credicomer', image: '/assets/project-credicomer.jpg', featured: false },
+  { title: 'Modernizing Digital Banking', meta: 'Fintech · Mobile app', href: '/work/credicomer', image: '/assets/project-credicomer.webp', featured: true },
   { title: 'Making Banking Effortless', meta: 'Fintech · Mobile app', href: '/work/banco-azul', image: '/assets/project-banco-azul.webp', featured: true, live: true },
 ];
 

@@ -1,0 +1,79 @@
+# Case study: Credicomer App
+# Figma: "Case study v2 (Credicomer)" (2531:2827)
+# Text supports **bold** and *italic*. A blank line starts a new paragraph.
+# Images live in /public/assets/projects/credicomer/
+
+seo:
+  title: Credicomer App — Estefani Ruiz
+  description: Rebuilding Credicomer's mobile banking app from the ground up, my first major project.
+
+hero:
+  kicker: Credicomer App
+  title: Modernizing Digital Banking
+  underline: Digital Banking
+  tags: [Fintech, React Native App, Design Systems]
+  facts:
+    - { icon: "👤", label: "Client:", value: "Credicomer" }
+    - { icon: "⚡", label: "Design Team:", value: "Blanca Aguilar (Lead UX/UI), Estefani Ruiz" }
+    - { icon: "⚒️", label: "Tools:", value: "Figma, Miro" }
+    - { icon: "⚒️", label: "Methodology:", value: "Design Thinking" }
+  image: /assets/projects/credicomer/hero.webp
+  imageAlt: The Credicomer app on two phones
+
+summary:
+  name: Credicomer App
+  subtitle: My first major project — rebuilding a bank's mobile experience from the ground up
+  image: /assets/projects/credicomer/summary.webp
+  imageAlt: Screens from the Credicomer app
+  problem: Credicomer's app was built on a rigid, monolithic structure — hard to update, harder to scale, and falling behind what digital banking customers expected.
+  role: UX/UI Designer, focused on the Mobile App, working alongside lead designer Blanca Aguilar (who led the WebApp).
+  built: A re-architected mobile banking app designed for flexibility — easier to add features to, and far easier for customers to actually use.
+  outcome: A modern, more engaging mobile banking experience for both existing and new Credicomer customers.
+
+challenge:
+  cards:
+    - title: Credicomer wanted to offer more...
+      body: More features, more flexibility, seamless digital services — but the app's underlying structure couldn't support any of it without a full rebuild.
+    - lead: This wasn't a visual refresh; it meant
+      title: re-architecting the whole experience...
+      body: so that transactions, new banking products, and future features could all ship smoothly instead of fighting the platform every time.
+
+role:
+  text: |
+    This was my first major project — I joined Credicomer straight from working at a startup, partnering with Blanca, who led design on the WebApp while I focused entirely on the Mobile App. By the time I joined, Blanca had already run competitor research and initial user surveys, so I was able to move straight into designing: building out wireframes and user flows to test with the client, grounded in the research she'd already gathered.
+  skills:
+    - { icon: lupa, label: user research }
+    - { icon: goal, label: problem solving }
+    - { icon: dotted-square, label: wireframing }
+    - { icon: spiral-outline, label: prototyping }
+    - { icon: multiple-users, label: user testing }
+  galleryColumns: 1
+  gallery:
+    - { image: /assets/projects/credicomer/user-flows.webp, alt: The Credicomer user flows and screens in Figma }
+
+solution:
+  statement: A rebuilt mobile app that made everyday banking feel less like paperwork.
+  features:
+    - title: A guided, step-by-step flow...
+      body: for transferring money between accounts (instead of the typical dense form)
+      image: /assets/projects/credicomer/feature-transfers.webp
+      imageAlt: Step-by-step transfer flow
+    - title: Graphics and spending charts
+      body: to help customers actually understand their own finances — a feature most local banks didn't offer at the time.
+      image: /assets/projects/credicomer/feature-charts.webp
+      imageAlt: Spending charts in the app
+
+result:
+  title: An Upgraded Banking Experience
+  body: >-
+    Credicomer ended up with an app that both the bank and its customers could rely on — modern, more capable, and built to keep up with what digital banking customers expect. As my first major project, it set the bar for how I approach design ever since: research-grounded, collaborative, and willing to rethink the structure underneath the screens, not just the screens themselves.
+  image: /assets/projects/credicomer/result.webp
+  imageAlt: Screens from the finished Credicomer app
+  note: (As with most agency work, we didn't have a formal post-launch measurement window — but the shift from no digital ecosystem to a fully connected one speaks for itself.)
+  takeaway:
+    text: >-
+      Being the newer designer on this team taught me how to build on someone else's research without losing my own instincts — and how much faster good design moves when you're not starting from zero. It's a lesson that's shaped how I onboard onto every project since.
+
+next:
+  label: "Next project: Banco Azul App"
+  href: /work/banco-azul
