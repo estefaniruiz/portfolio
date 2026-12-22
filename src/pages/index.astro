@@ -193,7 +193,7 @@ const approach = [
   }
   /* Butter logo along the bottom edge (Figma: Full Logo, yellow) */
   .about__watermark { position: absolute; left: calc(50% - 193px); bottom: 0; width: 620px; height: auto; z-index: -1; pointer-events: none; }
-  .about__polaroid { width: 372px; max-width: none; height: auto; margin-left: -21px; }
+  .about__polaroid { width: 372px; max-width: none; height: auto; margin-left: -21px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease; }
   .about__column { display: flex; flex-direction: column; gap: var(--spacing-2xl); }
   .about__top { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-28); }
   .about__social {
@@ -208,7 +208,7 @@ const approach = [
   .about__social a { font-size: 18px; color: var(--text-neutral-base); text-decoration: none; }
   .about__text { font-size: var(--text-size-heading-h3); line-height: 1.35; }
   .about__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-2xl); }
-  .about__collage { position: absolute; right: calc(50% - 597px + 2px); bottom: -20px; width: 276px; height: auto; pointer-events: none; }
+  .about__collage { position: absolute; right: calc(50% - 597px + 2px); bottom: -20px; width: 276px; height: auto; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease; }
 
   /* Laptop / Tablet */
   @media (max-width: 1023px) {
@@ -238,4 +238,10 @@ const approach = [
     .work__row--five > :global(*) { grid-column: span 2; }
     .work__row--five > :global(*:nth-child(-n + 2)) { grid-column: span 3; }
   }
+  /* Hover: tilt and lift */
+  @media (hover: hover) {
+    .about__polaroid:hover { transform: rotate(3deg) translateY(-8px) scale(1.03); filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.14)); }
+    .about__collage:hover { transform: rotate(-3deg) translateY(-6px) scale(1.05); filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.12)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .about__polaroid, .about__collage { transition: none; } }
 </style>

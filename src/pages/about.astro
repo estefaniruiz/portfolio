@@ -107,7 +107,10 @@ const hide = "this.style.visibility='hidden'";
   .about-hero__accent { color: var(--text-secondary-loud); }
   .about-hero__text { display: flex; flex-direction: column; gap: 1.25em; color: var(--text-neutral-quiet); }
   .about-hero__photos { position: absolute; top: 23px; right: calc(var(--page-padding-l) + 8px); width: 480px; pointer-events: none; }
-  .about-hero__photo { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 7.5px rgba(0, 0, 0, 0.08)); }
+  .about-hero__photo { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 7.5px rgba(0, 0, 0, 0.08)); pointer-events: auto; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease; }
+  @media (hover: hover) {
+    .about-hero__photo:hover { transform: rotate(2deg) translateY(-8px) scale(1.03); filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.14)); }
+  }
 
   /* Beliefs */
   .beliefs {
@@ -139,9 +142,12 @@ const hide = "this.style.visibility='hidden'";
     border-radius: var(--radius-12);
     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
     transform: rotate(var(--tilt));
-    transition: transform 0.25s ease;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
   }
-  .inspo__card:hover { transform: rotate(0deg) scale(1.03); }
+  /* Hover: tilt and lift (cards swing the other way, rise and grow a bit) */
+  @media (hover: hover) {
+    .inspo__card:hover { transform: rotate(calc(var(--tilt) * -0.6)) translateY(-8px) scale(1.04); box-shadow: 0 18px 28px rgba(0, 0, 0, 0.14), 0 6px 10px rgba(0, 0, 0, 0.06); }
+  }
   .inspo__picture { height: 190px; border-radius: var(--radius-12); background: var(--bg-page); overflow: hidden; }
   .inspo__picture img { width: 100%; height: 100%; object-fit: cover; }
   .inspo__card figcaption { font-weight: 500; }
@@ -177,4 +183,5 @@ const hide = "this.style.visibility='hidden'";
     .projects__row--five > :global(*) { grid-column: span 2; }
     .projects__row--five > :global(*:nth-child(-n + 2)) { grid-column: span 3; }
   }
+  @media (prefers-reduced-motion: reduce) { .inspo__card, .about-hero__photo { transition: none; } }
 </style>
