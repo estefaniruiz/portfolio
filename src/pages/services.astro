@@ -34,6 +34,8 @@ const steps = [
   <!-- Hero -->
   <section class="s-hero page-section">
     <SectionTitle>services</SectionTitle>
+    <!-- Availability pill: change the text (or delete this line) when you're booked -->
+    <p class="s-status"><span class="s-status__dot" aria-hidden="true"></span>Currently accepting new projects!</p>
     <h1 class="highlight-hxl s-hero__title">
       You bring the <span class="s-hero__circled">messy<img src="/assets/doodles/circle-gray.png" alt="" aria-hidden="true" onerror="this.style.display='none'" /></span> problem.<br />
       I'll find the simple path.
@@ -86,6 +88,16 @@ const steps = [
     display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2xl);
     padding-top: var(--page-padding-xl); padding-bottom: var(--page-padding-m); text-align: center;
   }
+  /* Availability pill (option A: outline + green pulse) */
+  .s-status {
+    display: inline-flex; align-items: center; gap: var(--spacing-8, 8px); margin: 0;
+    padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
+    background: var(--surface-neutral-raised); border: 1px solid var(--border-neutral-quiet); border-radius: var(--radius-full);
+    font-size: var(--text-size-body-s); color: var(--text-neutral-base);
+  }
+  .s-status__dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5f; flex: none; animation: s-pulse 2s ease-out infinite; }
+  @keyframes s-pulse { 0% { box-shadow: 0 0 0 0 rgba(47, 158, 95, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(47, 158, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 158, 95, 0); } }
+  @media (prefers-reduced-motion: reduce) { .s-status__dot { animation: none; } }
   .s-hero__title { max-width: 900px; color: var(--text-neutral-base); line-height: 1.15; }
   .s-hero__circled { position: relative; display: inline-block; }
   .s-hero__circled img { position: absolute; left: 50%; top: 50%; width: 204px; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
