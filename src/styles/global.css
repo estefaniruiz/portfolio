@@ -17,7 +17,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url('/assets/texture.png');
+  background-image: url('/assets/texture.webp');
   background-size: 186px 186px;
   opacity: 0.6;
   pointer-events: none;
